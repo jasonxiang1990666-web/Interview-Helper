@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java 面试题语音测试</title>
+<body style="font:18px sans-serif;max-width:650px;margin:60px auto;padding:0 24px;line-height:1.7"><h1>Java 面试题语音测试</h1><p>你好，下面问你一个 Java 面试题。请你说一说，Java 中 HashMap 的底层数据结构是什么？它在什么情况下会发生扩容？</p><button id="play" style="font-size:18px;padding:12px 24px">播放提问</button><button id="stop" style="font-size:18px;padding:12px 24px">停止播放</button><p id="status"></p><script>
+const text='你好，下面问你一个 Java 面试题。请你说一说，Java 中 HashMap 的底层数据结构是什么？它在什么情况下会发生扩容？';
+document.querySelector('#play').onclick=()=>{if(!('speechSynthesis' in window)){document.querySelector('#status').textContent='当前浏览器不支持语音朗读。';return} speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=0.9;const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('zh'));if(v)u.voice=v;u.onerror=()=>document.querySelector('#status').textContent='语音播放失败，请检查浏览器和系统语音设置。';speechSynthesis.speak(u)};document.querySelector('#stop').onclick=()=>speechSynthesis.cancel();</script></body></html>
